@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deneme Sınavı Takibi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 24px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .exam-status {
+            margin: 20px 0;
+        }
+        .exam-status span {
+            font-weight: bold;
+        }
+        .exam-list {
+            margin-top: 20px;
+        }
+        .exam-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e7e7e7;
+            border-radius: 5px;
+        }
+        .completed {
+            background-color: #d4edda;
+        }
+        .in-progress {
+            background-color: #fff3cd;
+        }
+        .not-started {
+            background-color: #f8d7da;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Deneme Sınavı Takibi
+    </header>
+
+    <div class="container">
+        <h2>Aktif Sınav</h2>
+        <div class="exam-status">
+            <p><span>Başlama Zamanı:</span> 2025-09-19 10:00</p>
+            <p><span>Bitiş Zamanı:</span> 2025-09-19 12:00</p>
+            <p><span>Durum:</span> <strong id="exam-status">Sınav Başlamadı</strong></p>
+        </div>
+
+        <h3>Tamamlanan Sınavlar</h3>
+        <div class="exam-list">
+            <div class="exam-item completed">
+                <h4>Sınav 1</h4>
+                <p><span>Başlama:</span> 2025-09-18 09:00</p>
+                <p><span>Bitiş:</span> 2025-09-18 11:00</p>
+                <p><strong>Durum:</strong> Tamamlandı</p>
+            </div>
+            <div class="exam-item in-progress">
+                <h4>Sınav 2</h4>
+                <p><span>Başlama:</span> 2025-09-18 14:00</p>
+                <p><span>Bitiş:</span> 2025-09-18 16:00</p>
+                <p><strong>Durum:</strong> Devam Ediyor</p>
+            </div>
+            <div class="exam-item not-started">
+                <h4>Sınav 3</h4>
+                <p><span>Başlama:</span> 2025-09-20 10:00</p>
+                <p><span>Bitiş:</span> 2025-09-20 12:00</p>
+                <p><strong>Durum:</strong> Başlamadı</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Deneme Sınavı Takibi | 2025
+    </footer>
+
+    <script>
+        // Zaman kontrolü ve sınav durumu güncelleme
+        const examStatusElement = document.getElementById('exam-status');
+        const examStartTime = new Date('2025-09-19T10:00:00');
+        const examEndTime = new Date('2025-09-19T12:00:00');
+        const currentTime = new Date();
+
+        if (currentTime < examStartTime) {
+            examStatusElement.textContent = 'Sınav Başlamadı';
+        } else if (currentTime >= examStartTime && currentTime <= examEndTime) {
+            examStatusElement.textContent = 'Sınav Devam Ediyor';
+        } else {
+            examStatusElement.textContent = 'Sınav Tamamlandı';
+        }
+    </script>
+
+</body>
+</html>
